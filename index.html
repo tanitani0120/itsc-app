@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>支援士 科目B AI採点</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>支援士 科目B AI採点</h1>
+  <p class="sub">情報処理安全確保支援士試験 科目B（記述式）の過去問を、Gemini で採点します。</p>
+</header>
+
+<main>
+  <section class="card" id="key-section">
+    <h2>1. Gemini API キー</h2>
+    <div class="row">
+      <input type="password" id="api-key" autocomplete="off" spellcheck="false" placeholder="API キーを入力" aria-label="Gemini API キー">
+      <button type="button" id="toggle-key" class="sub-btn">表示</button>
+    </div>
+    <div class="row">
+      <label for="model">モデル</label>
+      <input type="text" id="model" list="model-list" value="gemini-3.1-flash-lite" autocomplete="off" spellcheck="false">
+      <datalist id="model-list">
+        <option value="gemini-3.1-flash-lite"></option>
+        <option value="gemini-2.5-flash"></option>
+        <option value="gemini-2.5-flash-lite"></option>
+        <option value="gemini-2.5-pro"></option>
+      </datalist>
+    </div>
+    <ul class="notes">
+      <li>API キーはこのページのメモリ上にのみ保持され、<strong>保存されません</strong>。タブを閉じるかリロードすると消えます。</li>
+      <li>キーと解答内容は、あなたのブラウザから <strong>Google の Gemini API にのみ</strong>送信されます。本サイトのサーバーには送られません。</li>
+      <li>Gemini API の<strong>無料枠</strong>では、入力内容が Google によりサービス改善等に利用される場合があります。個人情報や機密情報を解答欄に入力しないでください。</li>
+      <li>API の利用料・レート制限はご自身の Google アカウントの設定に従います。キーは他人に共有しないでください。</li>
+      <li>キーの取得: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a></li>
+    </ul>
+  </section>
+
+  <section class="card" id="select-section">
+    <h2>2. 問題を選ぶ</h2>
+    <div class="row">
+      <select id="question-select" aria-label="問題"></select>
+    </div>
+    <p id="load-error" class="error" hidden></p>
+  </section>
+
+  <section id="workspace" hidden>
+    <div class="columns">
+      <article class="card problem" id="problem">
+        <h2 id="problem-title"></h2>
+        <p class="source" id="problem-source"></p>
+        <div id="problem-body"></div>
+        <p class="note-small" id="problem-note"></p>
+      </article>
+
+      <div class="answers">
+        <div id="answer-list"></div>
+        <div class="card actions">
+          <button type="button" id="grade-btn" class="primary">採点する</button>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div class="disclaimer">
+            <strong>AI による採点は目安です。</strong>本試験の採点結果とは異なる場合があります。AI は解答例・採点講評をもとに判定しますが、表現の解釈や部分点の扱いで誤ることがあります。結果は学習の参考とし、合否や実力の判断には使わないでください。
+          </div>
+        </div>
+        <div id="total" class="card total" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>本サイトは非公式の学習支援ツールです。</strong>情報処理推進機構（IPA）とは関係がありません。</p>
+  <p>問題文・解答例・採点講評は、IPA が公表している過去問題を出典を明記して利用しています（非営利・学習目的）。図表は学習用にテキスト化しており、原文から改変しています。正確な内容は IPA 公表の原本をご確認ください。</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
